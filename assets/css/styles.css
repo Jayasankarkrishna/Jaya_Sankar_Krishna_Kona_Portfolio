@@ -1,0 +1,269 @@
+* { box-sizing: border-box }
+:root { --blue: #77cbff; --line: #29394c; scroll-behavior: smooth; scroll-padding-top: 90px }
+body { overflow-x: clip; margin: 0; background: #09111e; color: #f3f7ff; font: 16px/1.6 "Segoe UI", sans-serif }
+header { position: sticky; top: 0; background: #09111ef5; border-bottom: 1px solid var(--line); z-index: 5 }
+nav, main, footer { width: min(90%, 1120px); margin: auto }
+nav, footer, .bar, .flow { display: flex; align-items: center; justify-content: space-between }
+nav, footer { padding: 22px 0 }
+nav div, .actions, .files { display: flex; flex-wrap: wrap; gap: 1.5rem }
+a { color: inherit; text-decoration: none; font-weight: 600 }
+a:hover, b, em, small, strong { color: var(--blue); font-style: normal }
+.brand { font-size: 20px }
+.brand b { margin-right: 8px }
+section { padding: clamp(56px, 7vw, 100px) 0; border-bottom: 1px solid var(--line) }
+#home, #about, #demo, .cards { display: grid; align-items: center; gap: 4%; grid-template-columns: 1.05fr 1fr }
+#home { min-height: 82vh; background: radial-gradient(ellipse at 78% 48%, #153749, transparent 54%) }
+small { font: bold 13px/1.6 Consolas, monospace; text-transform: uppercase; letter-spacing: .14em }
+h1, h2 { line-height: 1.06; letter-spacing: -.05em; margin: 20px 0 }
+h1 { font-size: clamp(40px, 6vw, 78px) }
+h2 { font-size: clamp(32px, 4vw, 50px) }
+p, footer { color: #b4c3d7 }
+p { font-size: 18px; max-width: 58ch }
+.actions, .cards { margin-top: 32px; gap: 14px }
+.actions a, article, .editor { border: 1px solid #354961; border-radius: 10px }
+.actions a { padding: 12px 20px; transition: transform .2s }
+.actions a:hover { transform: translateY(-3px); border-color: var(--blue) }
+.primary, .primary:hover { background: var(--blue); color: #09111e }
+.editor { overflow: hidden; background: #0b1525; box-shadow: 0 24px 60px #0005; font: 14px/1.7 Consolas, monospace }
+.bar, .flow { padding: 14px 5%; background: #132135; color: #c1cee0 }
+.bar span { color: var(--blue); font-size: 11px }
+.files { gap: 0; border-bottom: 1px solid var(--line) }
+button { color: #b4c3d7; font: inherit; background: none; border: 0; padding: 11px 4%; cursor: pointer }
+button[aria-pressed=true] { color: var(--blue); box-shadow: inset 0 -2px; background: #102737 }
+pre { font: inherit; margin: 0; padding: 5%; height: 21em; overflow: auto; animation: enter .45s ease-out }
+code { font: inherit }
+code b { color: #ffc879 }
+i { color: #c1a3ff; font-style: normal }
+.flow span { flex: 1; margin: 0 4%; height: 2px; background: linear-gradient(90deg, #38516c 35%, var(--blue), #38516c 65%) 100% / 300% 100%; animation: request 2s linear 2 }
+.flow span:last-child { animation-delay: .8s }
+#about { grid-template-columns: 4fr 5fr }
+img { width: 100%; max-width: 320px; border-radius: 16px }
+.cards { grid-template-columns: repeat(3, 1fr); align-items: stretch }
+article { padding: 24px; background: #101c2d }
+h3 { color: var(--blue); margin: 0 }
+article p { margin-bottom: 0; font-size: 16px }
+@keyframes request { to { background-position: 0 } }
+@keyframes enter { from { opacity: 0; transform: translateY(16px) } }
+.arrive { animation: enter .6s ease-out }
+#progress { height: 2px; background: linear-gradient(90deg, #948aff, var(--blue)); transform: scaleX(0); transform-origin: left }
+header { backdrop-filter: blur(18px); background: #09111edb }
+nav a[aria-current] { color: var(--blue) }
+#home { position: relative; isolation: isolate }
+#home::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(#789eff55 1px, transparent 1.5px) 0 0 / 22px 22px;
+  mask-image: radial-gradient(ellipse at 77% 50%, black, transparent 65%);
+}
+em {
+  background: linear-gradient(108deg, var(--blue), #77caff, #b6a2ff, var(--blue)) 0 / 220%;
+  color: transparent; background-clip: text; animation: shine 4s ease-in-out alternate 1;
+}
+.primary { box-shadow: 0 8px 34px #62edcc26 }
+.primary:hover { box-shadow: 0 8px 36px #62edcc50 }
+.scene { overflow: clip; overflow-clip-margin: 12px;
+  position: relative; aspect-ratio: 1; width: min(100%, 490px); margin: auto;
+  display: grid; place-items: center; background: radial-gradient(circle, #8059ff66, transparent 70%);
+}
+
+.orbit, .orbit::before, .orbit::after { position: absolute; border-radius: 50% }
+.orbit { inset: 3%; border: 1px solid #969bff66; animation: spin 4.8s ease-in-out }
+.orbit::before { content: ""; inset: 7%; border: 2px dashed #80edff55 }
+.orbit::after { content: ""; width: 12px; height: 12px; top: -6px; left: 50%; background: var(--blue); box-shadow: 0 0 24px 5px #62edcc88 }
+.scene > span { pointer-events: none;
+  position: absolute; padding: .5em 1em; border: 1px solid #94dfff55; background: #102139ed;
+  border-radius: 14px; font-weight: 600; font-size: clamp(12px,1.35vw,17px);
+  box-shadow: 0 12px 32px #0005; animation: float 2s ease-in-out alternate 2;
+}
+.scene b { font-size: 1.35em; vertical-align: middle; margin-right: 5px }
+.scene > span:first-of-type { top: 2%; left: 6% }
+.scene > span:nth-of-type(2) { right: 0; top: 61%; animation-delay: .3s }
+.scene > span:last-child { bottom: 2%; left: 7%; animation-delay: .6s }
+.scene:hover .orbit { border-color: var(--blue) }
+article { position: relative; overflow: hidden; transition: transform .3s, border-color .3s }
+article:hover { transform: translateY(-7px); border-color: var(--blue); background: radial-gradient(circle at var(--x) var(--y), #20445a, #101c2d 75%) }
+article::before { display: block; font: bold 26px Consolas, monospace; margin-bottom: 22px; color: #aea1ff; content: "{ }" }
+
+
+#run { font: 600 16px "Segoe UI", sans-serif; padding: 14px 20px; border-radius: 10px }
+#result { font: 14px/1.6 Consolas, monospace; color: var(--blue); min-height: 3.2em }
+#contact { text-align: center; background: radial-gradient(ellipse at bottom, #202451, transparent 70%) }
+#contact p { margin-inline: auto }
+#contact .actions { justify-content: center }
+.arrive .actions, .arrive .projects article { animation: enter .65s .15s backwards }
+.arrive .projects article:nth-child(2) { animation-delay: .28s }
+
+@keyframes shine { to { background-position: 100% } }
+@keyframes float { to { transform: translateY(-10px) } }
+@keyframes appear { from { opacity: 0; transform: scale(.88) } }
+@keyframes spin { to { transform: rotate(360deg) } }
+@media (max-width: 780px) {
+  nav { flex-direction: column; gap: 6px; padding: 10px 0 }
+  nav div, footer { font-size: 14px; gap: 14px }
+  #home, #about, #demo, .cards { grid-template-columns: 100%; gap: 28px }
+  h1 { font-size: clamp(36px, 11vw, 68px) }
+  .editor { font-size: clamp(10px, 3vw, 15px) }
+  #about img { max-width: 200px }
+  .actions a { padding: 12px; font-size: 14px }
+}
+/* Career and project storytelling */
+.timeline { list-style: none; padding: 0 0 0 28px; position: relative; margin: 0 }
+.timeline::before {
+  content: ""; position: absolute; inset: 8px auto 0 0; width: 2px;
+  background: linear-gradient(var(--blue), #998afe, transparent); transform-origin: top;
+}
+.arrive .timeline::before { animation: trace 1.3s ease-out }
+.timeline li { position: relative; padding-bottom: 24px }
+.timeline li::before {
+  content: ""; position: absolute; top: 7px; left: -33px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--blue); box-shadow: 0 0 16px #62edcc90;
+}
+.timeline time { color: #b3b0ff; font: 14px Consolas, monospace }
+.timeline h3 { color: inherit; font-size: 22px }
+.timeline p { margin-top: 6px }
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 36px }
+.projects article { --accent: #68edcf; padding: clamp(18px,3vw,36px); border-radius: 22px; background: linear-gradient(145deg,#133438,#0e192b 65%) }
+.projects article + article { --accent: #bdb3ff; background: linear-gradient(145deg,#292750,#0e192b 65%) }
+.projects article::before { display: none }
+.projects small, summary { color: var(--accent) }
+.projects h3 { font-size: clamp(24px,2.5vw,34px); line-height: 1.13; letter-spacing: -.03em; margin: 18px 0 0; min-height: 2.3em; color: white }
+.route { display: flex; align-items: center; margin: 26px 0; font: 600 clamp(11px,1.2vw,14px) Consolas, monospace }
+.route span { padding: 9px 6px; background: #09111eaa; border: 1px solid #ffffff30; border-radius: 8px }
+.route i { flex: 1; height: 1px; background: var(--accent); position: relative }
+.route i::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; background: white; box-shadow: 0 0 10px var(--accent) }
+.arrive .route i::after, article:hover .route i::after { animation: travel 2s ease-in-out 2 both }
+.route i:last-of-type::after { animation-delay: 1s }
+details { border-top: 1px solid #ffffff24; padding-top: 16px; margin-top: 22px }
+summary { cursor: pointer; font-weight: 600 }
+details[open] p { animation: enter .4s ease-out }
+.cards article::before { content: counter(skill, decimal-leading-zero); font-size: 16px }
+.cards { counter-reset: skill }
+.cards article { counter-increment: skill }
+.cards ul { display: flex; flex-wrap: wrap; padding: 0; gap: 7px; list-style: none; margin-bottom: 0 }
+.cards li { font-size: 14px; border-radius: 7px; padding: 4px 9px; background: #ffffff0a; border: 1px solid #ffffff14; color: #d0deee; transition: background .2s }
+.cards li:hover { background: #21555a }
+.cards article.arrive, .timeline li.arrive { animation: enter .6s calc(var(--order,0) * .09s) backwards }
+@keyframes trace { from { transform: scaleY(0) } }
+@keyframes travel { 0% { left: 0; opacity: 0 } 12%,38% { opacity: 1 } 50%,100% { left: 100%; opacity: 0 } }
+@media (max-width: 780px) {
+  .projects { grid-template-columns: 100% }
+  .projects h3 { min-height: auto }
+}
+
+.greeting { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border-radius: 50%; touch-action: manipulation }
+.greeting:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px }
+.greeting svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 10px 14px #0004) }
+.greeting::before { content: ""; position: absolute; inset: 9%; border-radius: 50%; background: radial-gradient(circle at 60% 30%, #51719f, #22465e 53%, #15233d); box-shadow: inset 0 0 35px #8abfff66, 0 0 45px #62edcc24; transition: box-shadow .4s }
+.greeting:hover::before { box-shadow: inset 0 0 50px #8abfff99, 0 0 45px #62edcc55 }
+.hello { position: absolute; right: 1%; top: 9%; font: 700 clamp(12px,1.4vw,17px) "Segoe UI", sans-serif; color: #092133; background: var(--blue); padding: .55em 1em; border-radius: 18px 18px 18px 2px; box-shadow: 0 8px 28px #09111e40; transform-origin: bottom left }
+.head { transform-origin: 256px 294px }
+.arm { transform-origin: 123px 377px }
+.palm { transform-origin: 91px 252px }
+.eyes { transform-origin: 256px 191px }
+.smile { transform-origin: 256px 247px }
+.rays { opacity: 0 }
+.waving .head { animation: nod 2.3s ease-in-out }
+.waving .arm { animation: greet 2.3s ease-in-out }
+.waving .palm { animation: wrist 2.3s ease-in-out }
+.waving .eyes { animation: blink 2.3s }
+.waving .smile { animation: grin 2.3s }
+.waving .rays { animation: flash .65s .25s 3 }
+.waving .hello { animation: pop .58s .15s backwards }
+@keyframes greet {
+  0%,100% { transform: rotate(0) }
+  18%,48%,78% { transform: rotate(-5deg) }
+  33%,63% { transform: rotate(6deg) }
+}
+@keyframes wrist {
+  0%,100% { transform: rotate(0) }
+  21%,51%,81% { transform: rotate(-9deg) }
+  36%,66% { transform: rotate(10deg) }
+}
+@keyframes nod { 0%,100% { transform: rotate(0) } 32%,65% { transform: rotate(4deg) translateY(3px) } }
+@keyframes blink { 0%,38%,46%,100% { transform: scaleY(1) } 42% { transform: scaleY(.08) } }
+@keyframes grin { 30%,75% { transform: scale(1.12) } }
+@keyframes flash { 0%,100% { opacity: 0 } 45% { opacity: 1; transform: translateY(-6px) } }
+@keyframes pop { from { transform: scale(.4); opacity: 0 } 70% { transform: scale(1.1) } }
+.portrait {
+  display: block; width: min(76%, 290px); aspect-ratio: 1; margin: 22px 0;
+  border-radius: 28px; border: 3px solid #8af4df; box-shadow: 10px 10px 0 #28365b;
+}
+.role { color: var(--blue); font-weight: 600 }
+.arrive .portrait { animation: revealPhoto .95s ease-out backwards }
+.guide { display: flex; align-items: center; gap: 16px; margin: 22px 0 }
+.guide svg { width: clamp(98px, 16vw, 166px); flex: none; background: radial-gradient(circle,#334d79,transparent 72%) }
+.guide p {
+  margin: 0; padding: 18px 22px; border-radius: 20px 20px 20px 3px;
+  color: #e0f1ff; border: 1px solid #42647d; background: linear-gradient(115deg,#163246,#19243c);
+}
+.speaker { transform-origin: 255px 290px }
+.present { transform-origin: 123px 377px }
+.arrive .guide:not(.interactive) .speaker, .guide.talking .speaker { animation: speak 1.45s ease-in-out 2 }
+.arrive .guide:not(.interactive) .present, .guide.talking .present { animation: greet 2.3s ease-in-out }
+.arrive .laptop { animation: enter .6s .25s backwards }
+.arrive .laptop text { animation: light 1.5s ease-in-out 3 }
+.arrive .guide:not(.interactive) p, .guide.talking p { animation: enter .4s ease-out }
+.stack { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px }
+.stack button { text-align: left; padding: 18px; background: #101e32; border: 1px solid #334c64; border-radius: 14px; color: white; font: 600 20px "Segoe UI", sans-serif; transition: transform .25s, background .25s }
+.stack b { margin-right: 14px; font: 14px Consolas, monospace }
+.stack button:hover, .stack button[aria-pressed=true] { background: #174052; border-color: var(--blue); transform: translateY(-3px) }
+.arrive .stack button { animation: enter .5s backwards }
+.stack button:nth-child(even) { animation-delay: .12s }
+@keyframes speak { 25% { transform: rotate(5deg) } 55% { transform: translateY(7px) rotate(-3deg) } }
+@keyframes light { 50% { fill: #bdaaff; filter: drop-shadow(0 0 10px #89f9dd) } }
+@keyframes revealPhoto { from { clip-path: inset(0 0 100% round 28px); opacity: .2 } to { clip-path: inset(0 round 28px) } }
+@media (max-width: 650px) {
+  .stack { grid-template-columns: repeat(2,1fr); gap: 9px }
+  .stack button { padding: 12px; font-size: 16px }
+  .stack b { display: block; margin-bottom: 5px }
+  .guide { gap: 6px }
+  .guide p { padding: 12px; font-size: 15px }
+  .guide svg { width: 28% }
+}
+@media (prefers-reduced-motion: reduce) { .greeting:focus .hello { background: white } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+.hello { max-width: 39%; top: 4%; right: 0; line-height: 1.2 }
+
+.toolkit-title { margin-top: clamp(52px, 7vw, 86px) }
+.cards article::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 3px;
+  background: linear-gradient(90deg, var(--blue), #969bff);
+  transform: scaleX(0); transform-origin: left; transition: transform .4s ease;
+}
+.cards article:hover::after { transform: scaleX(1) }
+@media (prefers-reduced-motion: reduce) {
+  .cards article::after { transition: none }
+}
+/* Avatar introduction */
+.pause-intro {
+  position: absolute; bottom: 3%; right: 2%; z-index: 2;
+  padding: 8px 12px; border-radius: 20px; border: 1px solid #547086;
+  color: #d9f8ff; background: #0e1d32; font: 600 13px "Segoe UI", sans-serif;
+}
+.pause-intro:hover, .pause-intro:focus-visible { border-color: var(--blue); color: var(--blue) }
+@media (prefers-reduced-motion: no-preference) {
+  .speaking .head { animation: speak 1.45s ease-in-out }
+  .speaking .eyes { animation: blink 1.9s }
+  .speaking .smile { animation: chat .42s ease-in-out 3 }
+  .speaking .palm { animation: wrist 1.8s ease-in-out }
+}
+@keyframes chat { 50% { transform: scale(.82, 1.36) } }
+/* Scroll the next presenter into the hero. */
+.pose:not(.active) { display: none }
+.listen, .coder { transform-origin: 256px 290px }
+.query { transform-origin: 96px 192px }
+@media (prefers-reduced-motion: no-preference) {
+  .active .listen { animation: listen 2.5s ease-in-out }
+  .active .query { animation: pop .55s .35s backwards }
+  .active .coder { animation: nod 2.3s ease-in-out }
+  .active .desk { animation: enter .6s .25s backwards }
+  .active .desk text { animation: light 1.2s 2 }
+  .active .speaker { animation: speak 1.4s ease-in-out 2 }
+}
+@keyframes listen {
+  30%, 65% { transform: rotate(9deg) translateY(4px) }
+  85% { transform: rotate(-2deg) }
+}

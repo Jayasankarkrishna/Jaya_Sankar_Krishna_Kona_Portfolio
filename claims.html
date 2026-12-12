@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claims &amp; member benefits | Jaya Sankar Krishna Kona</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/projects.css">
+  <script defer src="assets/js/projects.js"></script>
+</head>
+<body class="case claims">
+<header><nav><a class="brand" href="index.html#home"><img class="nav-avatar" src="assets/img/jaya.svg#home" alt=""><b>&lt;/&gt;</b> Jaya Sankar</a><a href="index.html#work"><img class="nav-avatar" src="assets/img/jaya.svg#work" alt="">← All projects</a></nav></header>
+<main>
+  <section class="overview">
+    <small>UnitedHealth Group · Web developer</small>
+    <h1>Claims &amp; member benefits</h1>
+    <p>I built the member and staff workflows for checking coverage, submitting healthcare claims and tracking decisions through settlement.</p>
+  </section>
+  <section class="walkthrough">
+    <small>Interactive example · Simplified workflow</small>
+    <h2>Follow a claim submission</h2>
+    <figure class="diagram">
+      <svg class="circuit" viewBox="0 0 680 184" aria-hidden="true">
+        <path class="wire" d="M60 48 L200 108 L340 48 L480 108 L620 48"/>
+        <path class="lit" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" d="M60 48 L200 108 L340 48 L480 108 L620 48"/>
+        <g class="stop" transform="translate(60 48)">
+          <circle r="32"/><path d="M-13 -18H13V18H-13ZM0 -12V0M-6 -6H6M-7 8H7"/>
+          <text y="60">Form</text>
+        </g>
+        <g class="stop" transform="translate(200 108)">
+          <circle r="32"/><path d="M0 -19L16 -13V0Q15 12 0 20Q-15 12 -16 0V-13ZM-8 0L-2 6L8 -5"/>
+          <text y="60">Access</text>
+        </g>
+        <g class="stop" transform="translate(340 48)">
+          <circle r="32"/><path d="M-20 0H-10L-5 -14L3 14L10 0H20"/>
+          <text y="60">Coverage</text>
+        </g>
+        <g class="stop" transform="translate(480 108)">
+          <circle r="32"/><path d="M-16 -12A16 6 0 1 0 16 -12A16 6 0 1 0 -16 -12V12C-16 21 16 21 16 12V-12M-16 0C-16 8 16 8 16 0"/>
+          <text y="60">Records</text>
+        </g>
+        <g class="stop" transform="translate(620 48)">
+          <circle r="32"/><path d="M-14 -16H14V16H-14ZM-8 0L-2 6L8 -6"/>
+          <text y="60">Review</text>
+        </g>
+      </svg>
+      <figcaption><small>Claim intake</small><strong class="readout">Member submits a claim</strong></figcaption>
+    </figure>
+    <div class="nodes">
+      <button aria-pressed="true"><b>01</b>Claim form<span>React.js · REST</span></button>
+      <button aria-pressed="false"><b>02</b>Access check<span>Spring Security · JWT</span></button>
+      <button aria-pressed="false"><b>03</b>Coverage check<span>Java 8+ · Spring Boot</span></button>
+      <button aria-pressed="false"><b>04</b>Claim records<span>JPA · Hibernate</span></button>
+      <button aria-pressed="false"><b>05</b>Staff review<span>React.js · REST</span></button>
+    </div>
+    <div class="notes" aria-live="polite">
+      <div><h3>01 / Claim form</h3><p>I built screens for members to review benefits, submit claims and check claim history.</p></div>
+      <div><h3>02 / Access check</h3><p>I separated permissions for members, claims officers and administrators using role-based authorization.</p></div>
+      <div><h3>03 / Coverage check</h3><p>I implemented policy lookup, coverage checks and request validation. Consistent errors helped members correct form entries.</p></div>
+      <div><h3>04 / Claim records</h3><p>I mapped member, policy, provider and claim records to relational data. I reviewed MySQL queries and used PostgreSQL for data access.</p></div>
+      <div><h3>05 / Staff review</h3><p>I built the review workflow for approval or rejection and let members follow approved claims through settlement.</p></div>
+    </div>
+    <button class="primary" id="play" hidden>▶ Play workflow</button>
+  </section>
+  <section class="support">
+    <small>Behind the scenes</small>
+    <h2>Testing, delivery &amp; support</h2>
+    <div class="cards">
+      <article><h3>Kafka</h3><p>I used asynchronous messaging to exchange updates between services.</p></article>
+      <article><h3>JUnit &amp; Mockito</h3><p>I wrote unit tests for service logic, mocked dependencies and contributed to integration testing.</p></article>
+      <article><h3>Docker &amp; AWS</h3><p>I used Docker to package the application for consistent deployment and supported releases on AWS.</p></article>
+    </div>
+    <p>I tested service failures, contributed integration scenarios and reviewed code. I also supported deployments with Git and Jenkins.</p>
+    <div class="actions"><a href="index.html#work">← All projects</a><a href="policy.html">Policy servicing →</a><a href="index.html#contact">Contact me</a></div>
+  </section>
+</main>
+</body>
+</html>

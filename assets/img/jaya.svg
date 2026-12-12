@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="122 12 268 310">
+<defs><radialGradient id="complexion" cx=".41" cy=".35" r=".69">
+  <stop stop-color="#ffca94"/><stop offset=".56" stop-color="#df9462"/><stop offset=".88" stop-color="#b66a45"/><stop offset="1" stop-color="#814330"/>
+</radialGradient>
+<radialGradient id="locks" cx=".37" cy=".19" r=".75">
+  <stop stop-color="#484553"/><stop offset=".48" stop-color="#252330"/><stop offset=".92" stop-color="#10111b"/><stop offset="1" stop-color="#292233"/>
+</radialGradient>
+<radialGradient id="cheek">
+  <stop stop-color="#ef7861" stop-opacity=".7"/><stop offset="1" stop-color="#ef7861" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="iris" cx=".5" cy=".85" r=".72">
+  <stop stop-color="#a76637"/><stop offset=".75" stop-color="#472a20"/><stop offset="1" stop-color="#241719"/>
+</radialGradient></defs>
+<style>.look{display:none}.look:target{display:inline}</style>
+<g id="face" class="head">
+  <g fill="#c37b53" stroke="#a85b42" stroke-width="3">
+    <ellipse cx="164" cy="201" rx="17" ry="26"/><ellipse cx="348" cy="201" rx="17" ry="26"/>
+  </g>
+  <path fill="url(#complexion)" d="M161 154Q160 58 256 59Q352 58 351 154L347 214C344 271 301 302 256 302S168 271 165 214Z"/>
+  <g fill="url(#cheek)"><ellipse cx="200" cy="222" rx="32" ry="22"/><ellipse cx="312" cy="222" rx="32" ry="22"/></g>
+  <path fill="#753d2e" opacity=".25" d="M166 164Q180 130 208 145Q262 158 311 119L343 166L333 94H168Z"/>
+  <path fill="url(#locks)" d="M165 195Q144 144 155 109Q138 83 174 65Q185 37 229 41Q296 18 328 62Q375 76 347 194L335 146Q318 136 309 106Q278 144 202 137L219 124Q180 128 175 159Z"/>
+  <path fill="url(#locks)" d="M154 110Q131 71 197 53Q260 20 311 64Q290 57 253 93Q188 140 154 110"/>
+  <path d="M163 94Q178 61 245 54M187 112Q225 108 271 69M312 67Q346 80 347 115" stroke="#aaa6bc" opacity=".16" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M188 165Q209 151 234 163M278 163Q302 151 324 165" stroke="#352025" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <g class="eyes">
+    <g transform="translate(214 192)">
+      <ellipse cy="1" rx="22" ry="18" fill="#a15c45"/>
+      <ellipse rx="21" ry="17" fill="#fffcf4"/>
+      <circle r="16" fill="url(#iris)"/><circle cy="-2" r="10" fill="#17121a"/>
+      <circle cx="-5" cy="-7" r="4.6" fill="white"/><circle cx="6" cy="5" r="2" fill="#fff8db"/>
+      <path d="M-21 -3Q-15 -20 1 -18Q17 -17 21 -3" fill="none" stroke="#432629" stroke-width="3"/>
+    </g>
+    <g transform="translate(298 192)">
+      <ellipse cy="1" rx="22" ry="18" fill="#a15c45"/>
+      <ellipse rx="21" ry="17" fill="#fffcf4"/>
+      <circle r="16" fill="url(#iris)"/><circle cy="-2" r="10" fill="#17121a"/>
+      <circle cx="-5" cy="-7" r="4.6" fill="white"/><circle cx="6" cy="5" r="2" fill="#fff8db"/>
+      <path d="M-21 -3Q-15 -20 1 -18Q17 -17 21 -3" fill="none" stroke="#432629" stroke-width="3"/>
+    </g>
+  </g>
+  <ellipse cx="256" cy="221" rx="13" ry="7" fill="#ad5e42"/>
+  <ellipse cx="256" cy="217" rx="13" ry="8" fill="url(#complexion)"/>
+  <path fill="#5a2621" d="M218 241Q256 251 294 241Q286 273 256 273Q226 273 218 241Z"/>
+  <path fill="#ed8884" d="M236 265Q256 251 276 265Q256 278 236 265"/>
+  <path class="smile" fill="#fffaf3" d="M222 243Q256 252 290 243L285 252Q256 264 227 252Z"/>
+</g>
+<g id="experience" class="look" stroke="#172638" stroke-width="10" fill="#83cbff33">
+ <rect x="180" y="169" width="68" height="49" rx="18"/><rect x="264" y="169" width="68" height="49" rx="18"/><path d="M248 186H264"/>
+</g>
+<g id="work" class="look">
+ <rect x="146" y="228" width="220" height="98" rx="16" fill="#385477" stroke="#a1cffa" stroke-width="6"/>
+ <path d="M234 254L209 274L234 294M278 254L303 274L278 294M264 250L248 298" stroke="white" stroke-width="10" fill="none"/>
+</g>
+<g id="skills" class="look">
+ <path d="M150 125Q137 19 248 17Q362 16 361 125Z" fill="#2876bb"/>
+ <path d="M146 126Q238 65 367 122Q332 151 207 131Z" fill="#77cbff"/>
+ <path d="M236 53H272V71Q254 91 236 71Z" fill="white"/>
+</g>
+<g id="contact" class="look" stroke="#8bf0d4" stroke-width="14" fill="none">
+ <path d="M145 201V142C145 -12 367 -12 367 142V202Q367 261 307 261"/>
+ <path d="M145 166V227M367 166V227" stroke="#294265" stroke-width="31" stroke-linecap="round"/>
+ <circle cx="307" cy="261" r="8" fill="#18273c"/>
+</g>
+</svg>
